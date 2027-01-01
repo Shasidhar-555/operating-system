@@ -1,0 +1,238 @@
+# ASSIGNMENT 1 – TASK 01
+
+## REQUIREMENTS ANALYSIS AND COMPUTING ENVIRONMENTS
+
+**Course:** CSA04 – Operating Systems  
+**Student Name:** Shasidhar R  
+**Register Number:** 192524276  
+**Department:** Artificial Intelligence and Data Science  
+**Assignment:** Assignment 1 – CO1  
+**Case Study:** Smart Metro Rail Network
+
+---
+
+## 1. Introduction
+
+A smart metro rail network is a computer-controlled transportation system that uses different computing environments to manage train operations, passenger information, ticketing, surveillance and communication.
+
+The proposed metro network consists of 12 stations, 40 trains and 600 CCTV cameras. It contains several interconnected computing environments, including train-control units, platform displays, ticket kiosks, handheld devices, control-room servers, CCTV analytics servers and inter-line communication systems.
+
+Each environment performs a different function and has different operating-system requirements. Therefore, selecting a single operating-system configuration for all environments may not provide the required performance, reliability and security.
+
+The main objective of this task is to identify the computing requirements of each environment and evaluate suitable operating-system characteristics.
+
+## 2. Identification of Computing Environments
+
+### 2.1 Train-Control Units
+
+Train-control units monitor and control important train operations such as speed, braking, movement and sensor communication.
+
+**Requirements:**
+- Predictable and deterministic response time.
+- High reliability and continuous availability.
+- Fast processing of sensor information.
+- Strong memory and process isolation.
+- Secure communication between trains and control systems.
+- Support for hardware monitoring and fault detection.
+
+A hard real-time operating system (RTOS) is suitable because critical control operations must complete within defined deadlines.
+
+### 2.2 Platform Display Systems
+
+Platform displays provide passengers with information about train arrival, departure, delays, platform changes and emergency announcements.
+
+**Requirements:**
+- Reliable display updates.
+- Network connectivity with central servers.
+- Support for remote maintenance and updates.
+- Low power consumption.
+- Recovery after unexpected shutdown.
+- Protection against unauthorised changes.
+
+An embedded operating system or a controlled Linux-based system is suitable for platform displays.
+
+### 2.3 Ticket Kiosks
+
+Ticket kiosks allow passengers to purchase tickets, make payments and retrieve journey information.
+
+**Requirements:**
+- Fast user-interface response.
+- Secure payment processing.
+- Reliable communication with ticketing servers.
+- Support for touchscreens and printers.
+- Protection of passenger and transaction information.
+- Automatic recovery after application failure.
+
+A hardened embedded Linux operating system is suitable because it supports peripheral devices and can be configured with restricted user access.
+
+### 2.4 Handheld Devices
+
+Handheld devices are used by metro employees for inspection, ticket verification, scanning and communication.
+
+**Requirements:**
+- Low battery consumption.
+- Wireless communication support.
+- Secure user authentication.
+- Fast application response.
+- Portable and efficient resource management.
+- Protection of employee and passenger information.
+
+A managed mobile operating system such as Android can support these requirements.
+
+### 2.5 Control-Room Server
+
+The control-room server collects operational information and provides a central monitoring environment for metro administrators.
+
+**Requirements:**
+- High processing capability.
+- Continuous availability.
+- Support for multiple users and applications.
+- Reliable storage and backup.
+- Strong access control.
+- Network communication with all stations and trains.
+- Fault detection and recovery.
+
+A Linux server operating system with clustering and redundancy is suitable for this environment.
+
+### 2.6 CCTV Analytics Server
+
+The CCTV analytics server processes video streams from approximately 600 cameras to support surveillance, monitoring and incident detection.
+
+**Requirements:**
+- High data-processing throughput.
+- Multicore processor support.
+- Large memory capacity.
+- High-speed storage.
+- Support for video-processing hardware and accelerators.
+- Reliable network communication.
+- Secure access to video recordings.
+
+A multiprocessor Linux server operating system is suitable because it supports parallel processing and high-throughput workloads.
+
+### 2.7 Inter-Line Communication Link
+
+The inter-line communication system exchanges operational information between different metro lines.
+
+**Requirements:**
+- Reliable network communication.
+- Low communication delay.
+- Message authentication and integrity.
+- Encryption of sensitive information.
+- Fault detection and recovery.
+- Redundant communication paths.
+
+A secure distributed communication architecture is suitable for this environment.
+
+## 3. Comparative Requirements Analysis
+
+| Computing environment | Response time | Reliability | Throughput | Battery requirement | Security requirement |
+|---|---|---|---|---|---|
+| Train control | Very high priority; bounded deadlines | Very high | Real-time sensor and control data | Not a major constraint for fixed units | Very high |
+| Platform displays | Fast updates | High | Moderate | Low power preferred | High |
+| Ticket kiosks | Fast interaction | High | Moderate | Not applicable for fixed kiosks | Very high |
+| Handheld devices | Fast interaction | High | Low to moderate | Very important | Very high |
+| Control-room server | Fast monitoring and coordination | Very high | High | Not applicable | Very high |
+| CCTV analytics | Near-real-time processing | High | Very high | Not applicable | Very high |
+| Inter-line communication | Low and predictable delay | Very high | High message availability | Not applicable | Very high |
+
+**Note:** Exact numerical response-time and availability targets must be established through system-level requirements and safety analysis. They should not be assumed without engineering validation.
+
+## 4. Conflicting Requirements
+
+Different computing environments have different priorities. These requirements may conflict with each other.
+
+### 4.1 Performance versus Reliability
+
+CCTV analytics requires high processing throughput, while train-control systems require predictable execution and reliability. Increasing processing load or adding unnecessary services may affect the timing behaviour of critical control systems.
+
+### 4.2 Security versus Usability
+
+Ticket kiosks must provide a simple interface for passengers while restricting access to operating-system settings and sensitive information. Strong security controls should operate without making ticket purchasing unnecessarily difficult.
+
+### 4.3 Battery Life versus Processing Capability
+
+Handheld devices must conserve battery power while supporting scanning, wireless communication and employee applications. High processing activity can increase battery consumption.
+
+### 4.4 Availability versus Maintenance
+
+Control-room servers must remain available during maintenance and hardware failures. Updates must be carefully planned to avoid interrupting essential metro operations.
+
+### 4.5 Centralisation versus Fault Isolation
+
+Centralised management makes monitoring and administration easier. However, excessive dependence on a single central server can create a single point of failure. Redundant systems and local fallback capabilities are therefore necessary.
+
+## 5. Ranked System Requirements
+
+The following table ranks the major requirements according to their importance to the smart metro network.
+
+| Rank | Requirement | Importance | Justification |
+|---|---|---|---|
+| 1 | Safety and deterministic response | Critical | Train-control operations must meet defined deadlines. |
+| 2 | Reliability and availability | Critical | System failure can interrupt metro services. |
+| 3 | Security and access protection | Critical | Prevents unauthorised access and manipulation. |
+| 4 | Communication reliability | Very high | Stations, trains and servers must exchange information. |
+| 5 | Processing performance | Very high | CCTV analytics and central monitoring require processing capacity. |
+| 6 | Fault detection and recovery | Very high | Failures must be identified and handled safely. |
+| 7 | Power efficiency | High | Important for handheld devices and selected embedded systems. |
+| 8 | Maintainability and scalability | High | Supports future expansion and software updates. |
+| 9 | User-interface usability | High | Supports passengers and metro employees. |
+
+## 6. Lessons from the Evolution of Operating Systems
+
+The evolution of operating systems provides useful lessons for designing the metro network.
+
+**Batch Operating Systems:** Early batch systems processed jobs in groups without continuous user interaction. This approach improved job processing but was unsuitable for interactive train monitoring.
+
+**Multiprogramming Operating Systems:** Multiprogramming allowed multiple programs to remain in memory and share CPU resources. This improved processor utilisation and is useful for server environments.
+
+**Time-Sharing Operating Systems:** Time-sharing introduced interactive computing for multiple users. It is relevant to control-room workstations and administrative systems.
+
+**Real-Time Operating Systems:** Real-time operating systems introduced deadline-oriented execution. This is particularly important for train-control and other safety-related functions.
+
+**Distributed Operating Systems and Networked Systems:** Modern distributed computing allows multiple systems to communicate and share information. This is useful for connecting stations, trains, control rooms and CCTV servers.
+
+**Modern Mobile and Embedded Operating Systems:** These systems provide power management, compact operation and specialised hardware support. They are useful for handheld devices, kiosks and platform displays.
+
+## 7. Alternative Design: One General-Purpose Operating System Everywhere
+
+An alternative design would deploy one general-purpose operating system across all metro computing environments.
+
+### Advantages
+
+1. Easier system administration.
+2. Reduced staff training requirements.
+3. Common software-development environment.
+4. Simplified maintenance and update procedures.
+5. Potentially lower initial deployment costs.
+
+### Disadvantages
+
+1. A general-purpose operating system may not guarantee hard real-time deadlines.
+2. Unnecessary services can increase the security attack surface.
+3. Different hardware environments may require different drivers.
+4. High-throughput CCTV processing and low-power handheld operations have different requirements.
+5. A common configuration may not provide adequate isolation for safety-critical operations.
+
+### Evaluation
+
+Using one general-purpose operating system everywhere would simplify management, but it would not adequately address the different timing, security, power and performance requirements of the metro network.
+
+A mixed operating-system architecture is therefore recommended. It can use a certified real-time operating system for train control, embedded Linux for kiosks and displays, a managed mobile operating system for handheld devices, and Linux server systems for control-room and CCTV operations.
+
+Common security standards, network protocols and management practices should be maintained across all environments.
+
+## 8. Overall Recommendation
+
+The smart metro network should use different operating-system configurations based on the responsibilities of each computing environment.
+
+A certified hard real-time operating system is recommended for safety-critical train-control functions. Embedded Linux is suitable for platform displays and ticket kiosks. Managed Android devices can support employees using handheld systems. Linux server operating systems can support control-room monitoring and CCTV analytics.
+
+The proposed design provides a balance between performance, reliability, security, maintainability and scalability.
+
+## 9. Conclusion
+
+The analysis demonstrates that operating-system selection is an important part of smart metro network design. Each computing environment has unique requirements, and a single general-purpose operating system may not satisfy all of them.
+
+A mixed operating-system architecture is more appropriate because it allows each environment to use an operating system suited to its workload and operational importance.
+
+The final design should prioritise safety, deterministic execution, high availability, secure communication and reliable fault recovery. These characteristics will help the smart metro network operate efficiently and support future expansion.

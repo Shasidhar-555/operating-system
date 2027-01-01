@@ -1,0 +1,25 @@
+
+flowchart TB
+    A["Smart Metro Rail Network"]
+
+    A --> B["Train Control Units"]
+    A --> C["Passenger Services"]
+    A --> D["Central Operations"]
+    A --> E["Communication"]
+
+    C --> C1["Platform Displays"]
+    C --> C2["Ticket Kiosks"]
+    C --> C3["Employee Handhelds"]
+
+    D --> D1["Control-Room Server"]
+    D --> D2["CCTV Analytics Server"]
+
+    E --> E1["Inter-Line Communication"]
+
+    B --> F["Certified Hard RTOS"]
+    C1 --> G["Embedded Linux"]
+    C2 --> G
+    C3 --> H["Managed Android"]
+    D1 --> I["Linux Server / Cluster"]
+    D2 --> I
+    E1 --> J["Secure Distributed Services"]

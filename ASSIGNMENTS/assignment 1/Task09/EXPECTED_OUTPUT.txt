@@ -1,0 +1,3 @@
+case A: 11.800 ns
+case B: 4.978 ns
+case C: 1.991 ns
