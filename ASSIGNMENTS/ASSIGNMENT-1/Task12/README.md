@@ -1,0 +1,7 @@
+# Task 12 – Day-4 design challenge
+
+New features: driverless trains, radio communications, passenger mobile app, cloud analytics and partner-line data sharing. Driverless operation increases the importance of deterministic control and independent safety supervision. Radio can be delayed, lost or spoofed. Passenger apps are untrusted external clients. Cloud services add privacy, availability, data residency and third-party risks.
+
+Redesign: (1) keep safety-critical decisions local in a segregated certified control domain; (2) place radio gateways in a controlled communications zone and authenticate/integrity-protect messages; (3) expose app features through a DMZ/API gateway, never directly to train control; (4) send only approved/minimised analytics data to cloud through a broker; (5) use service identities, key rotation, encryption and audit logs; (6) maintain local operation during cloud/app outages; (7) deploy signed updates in stages with rollback and safety validation.
+
+Evidence plan: threat model for spoofing/replay/DoS/credential theft; hazard analysis for link loss/stale commands/sensor disagreement; segmentation and penetration-test reports; worst-case timing and failover tests; privacy/retention assessment; disaster-recovery exercises. This design limits cloud failure impact by keeping safety decisions local and separates passenger-facing systems from train-control networks. Gateways and monitoring add cost, but create controlled trust boundaries.

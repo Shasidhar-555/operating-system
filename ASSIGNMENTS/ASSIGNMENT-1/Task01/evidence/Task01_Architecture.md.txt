@@ -1,0 +1,62 @@
+# Task 01 – Smart Metro Rail Network OS Architecture
+
+## 1. Architecture Overview
+
+The proposed Smart Metro Rail Network uses a distributed operating system architecture. Different operating system configurations are selected according to the requirements of each environment, including safety, reliability, response time, security and resource management.
+
+## 2. System Architecture Diagram
+
+```mermaid
+flowchart TD
+    A["Smart Metro Rail Network"]
+
+    A --> B["Train Control Units"]
+    A --> C["Passenger Services"]
+    A --> D["Central Operations"]
+    A --> E["Communication Network"]
+
+    C --> F["Platform Displays"]
+    C --> G["Ticket Kiosks"]
+    C --> H["Employee Handheld Devices"]
+
+    D --> I["Control-Room Server"]
+    D --> J["CCTV Analytics Server"]
+
+    E --> K["Inter-Line Communication"]
+
+    B --> L["Hard Real-Time Operating System"]
+    F --> M["Embedded Linux"]
+    G --> N["Hardened Kiosk OS"]
+    H --> O["Managed Android"]
+    I --> P["Linux Server / Cluster"]
+    J --> Q["Linux Server with Multiprocessing"]
+    K --> R["Secure Distributed Services"]
+```
+
+## 3. Operating System Allocation
+
+| Environment | Proposed OS | Main Reason |
+|---|---|---|
+| Train Control Units | Hard Real-Time OS | Predictable response and safety |
+| Platform Displays | Embedded Linux | Reliable display management |
+| Ticket Kiosks | Hardened Embedded OS | Security and controlled access |
+| Employee Handhelds | Managed Android | Mobility and battery efficiency |
+| Control-Room Server | Linux Server / Cluster | High availability and centralized management |
+| CCTV Analytics | Linux Server | Parallel video processing |
+| Inter-Line Communication | Secure Distributed Services | Reliable data exchange |
+
+## 4. Architecture Explanation
+
+The train control units use a hard real-time operating system because train movement and braking-related operations require predictable response times.
+
+Passenger services use embedded and managed operating systems to support platform information, ticketing and employee communication.
+
+The control room uses Linux servers and clustering to provide centralized monitoring, resource management and service availability.
+
+The CCTV analytics server uses multiprocessing to process video streams from multiple cameras.
+
+The inter-line communication network connects stations and other metro lines through secure communication services.
+
+## 5. Conclusion
+
+The proposed architecture uses a combination of real-time, embedded, mobile and server operating systems. This approach provides better safety, reliability, performance, scalability and security than using a single general-purpose operating system for every component.

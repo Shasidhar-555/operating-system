@@ -1,0 +1,221 @@
+# TASK 02 – JUDGE THE TYPE OF OPERATING SYSTEM FOR EACH ENVIRONMENT
+
+**Course:** CSA04 – Operating Systems  
+**Assignment:** Assignment 1 – CO1  
+**Topic:** Operating-System Types for a Smart Metro Rail Network  
+**Bloom's Level:** K5 – Evaluate  
+**Marks:** 3
+
+## 2.1 Introduction
+
+The Smart Metro Rail Network consists of 12 stations, 40 trains, 600 CCTV cameras, passenger-information systems, ticket kiosks, employee handheld devices and centralized control-room infrastructure.
+
+Each environment has different computing requirements. Therefore, using one general-purpose desktop operating system for all devices is not appropriate.
+
+The operating-system type must be selected based on response time, workload, processing capacity, availability, portability and safety.
+
+## 2.2 Comparison of Operating-System Types
+
+| OS Type | Meaning | Metro Network Application |
+|---|---|---|
+| Mainframe | A powerful centralized computer designed for large-scale transaction processing. | Could manage large fare and transaction workloads. |
+| Desktop | A general-purpose operating system designed for interactive user applications. | Suitable for administrative and office workstations. |
+| Multiprocessor | An operating system that manages multiple processors or CPU cores. | Suitable for processing video from 600 CCTV cameras. |
+| Distributed | Multiple networked computers cooperate and share information. | Suitable for communication between metro lines and external authorities. |
+| Clustered | Multiple independent computers cooperate to provide availability and shared services. | Suitable for the control-room server. |
+| Hard Real-Time | A system in which critical deadlines must be met within a validated operating limit. | Suitable for emergency train-control operations. |
+| Soft Real-Time | A system in which missing a deadline reduces performance or quality but is not necessarily catastrophic. | Suitable for passenger display updates and non-safety-critical video analytics. |
+| Handheld/Mobile | An operating system optimized for portable devices, wireless communication and power management. | Suitable for station employees' handheld devices. |
+| Embedded | A specialized operating system designed for a dedicated device or function. | Suitable for ticket kiosks and platform displays. |
+
+## 2.3 Recommended OS Type for Each Metro Environment
+
+| Environment | Recommended OS Type | Reason for Selection | Rejected Alternative |
+|---|---|---|---|
+| Train Control Unit | Hard Real-Time Embedded OS | Must process hazard signals and apply emergency braking within the 5 ms deadline. | Desktop OS because its general-purpose scheduling does not guarantee the required worst-case response. |
+| Platform Displays | Embedded OS with Soft Real-Time Behaviour | Provides continuous passenger information and timely display updates with limited resources. | Full desktop OS because it introduces unnecessary services and a larger attack surface. |
+| Ticket Kiosks | Hardened Embedded OS | Supports touch interfaces and secure card-payment operations with a controlled software environment. | Unrestricted desktop OS because of additional services, security exposure and maintenance requirements. |
+| Staff Handheld Devices | Handheld/Mobile OS | Provides wireless connectivity, portable user interfaces and battery management for a 10-hour shift. | Desktop OS because it is not optimized for portability and battery efficiency. |
+| Control-Room Server | Server OS in a Fail-Over Cluster | Provides centralized data management and service continuity when a server node fails. | One standalone server because it creates a single point of failure. |
+| CCTV Analytics Server | Multiprocessor Server OS | Uses multiple processors or cores to process video streams from 600 cameras in parallel. | Single-core system because it has limited parallel processing capacity. |
+| Inter-Line Data Link | Distributed/Networked System | Enables secure data exchange between metro lines and the city traffic authority. | Isolated standalone systems because they cannot share current information effectively. |
+
+## 2.4 Symmetric vs Asymmetric Multiprocessing for CCTV Analytics
+
+Multiprocessing allows multiple processors to execute tasks and improve the processing capacity of a system.
+
+### A. Symmetric Multiprocessing (SMP)
+
+In Symmetric Multiprocessing, all processors share the same main memory and are managed by a single operating system. The operating system can schedule processes or threads on any available processor.
+
+**Advantages:**
+- Workloads can be distributed among multiple CPU cores.
+- Supports parallel video decoding and analytics.
+- Improves resource utilization.
+- Provides flexible processor scheduling.
+
+**Limitations:**
+- Shared memory access can create contention.
+- Synchronization between processors introduces overhead.
+- Performance may be limited by memory bandwidth and I/O.
+
+### B. Asymmetric Multiprocessing (AMP)
+
+In Asymmetric Multiprocessing, processors are assigned different responsibilities. One processor may act as the main processor while others perform specific tasks.
+
+**Advantages:**
+- Dedicated processors can handle predictable tasks.
+- Useful for specialized input/output or control operations.
+- Different processors can run different workloads.
+
+**Limitations:**
+- The main processor may become a bottleneck.
+- Workload distribution is less flexible.
+- Failure of the controlling processor may affect other tasks.
+
+### SMP vs AMP Comparison
+
+| Feature | SMP | AMP |
+|---|---|---|
+| Processor control | Shared operating-system control | Assigned processor responsibilities |
+| Memory | Shared memory | May use shared or separate memory |
+| Scheduling | Any processor can execute eligible tasks | Tasks are assigned to specific processors |
+| Flexibility | High | Comparatively lower |
+| Main limitation | Shared resource contention | Possible master-processor bottleneck |
+| Metro application | General CCTV analytics | Specialized I/O or dedicated processing tasks |
+
+**Evaluation and Decision:**
+
+SMP is recommended for the CCTV analytics server because it allows video decoding, image processing, analytics and storage tasks to run concurrently across multiple processors. Dedicated accelerators or specialized I/O processors can be added when performance measurements justify them.
+
+## 2.5 Clustered Control-Room Server with Fail-Over
+
+The control-room server stores and manages important metro information, including:
+
+- Train positions and movement information.
+- Timetables and schedules.
+- Fare and transaction records.
+- Station and operational information.
+- Monitoring and coordination services.
+
+The control-room service must remain available even when an individual server fails.
+
+### Proposed Cluster Architecture
+
+A minimum two-node high-availability cluster can be used.
+
+**Primary Node:**
+- Runs the active control-room services.
+- Handles normal operational requests.
+- Maintains current service data.
+
+**Secondary Node:**
+- Monitors the primary node.
+- Maintains the required replicated state.
+- Takes over when the primary node fails.
+
+**Fail-Over Mechanism:**
+
+1. The monitoring service continuously checks the health of the primary server.
+2. If a failure is detected, the cluster verifies the failure.
+3. The secondary node takes over the required services.
+4. Replicated or highly available data is made available to the surviving node.
+5. Clients reconnect to the available service endpoint.
+6. An administrator investigates and restores the failed node.
+
+### Important Cluster Components
+
+| Component | Purpose |
+|---|---|
+| Primary Server | Handles normal service operations. |
+| Secondary Server | Provides backup processing and fail-over. |
+| Health Monitoring | Detects server or service failures. |
+| Redundant Network | Reduces communication failure risks. |
+| Replicated Storage | Maintains required data availability. |
+| Quorum and Fencing | Prevents conflicting active nodes and split-brain situations. |
+| Fail-Over Testing | Verifies recovery time and service continuity. |
+
+**Evaluation:**
+
+A clustered server is preferred over a single standalone server because it reduces the risk of total service interruption due to one node failure. However, fail-over is not automatically instantaneous. It must be designed, tested and measured. Train-control units must also retain safe local behaviour if communication with the control room is interrupted.
+
+## 2.6 Alternative Concept: One Mainframe-Class Machine Instead of a Cluster
+
+An alternative design is to use one large mainframe-class computer for the control-room services instead of multiple smaller servers in a fail-over cluster.
+
+### Comparison
+
+| Factor | One Mainframe-Class Machine | Cluster of Smaller Servers |
+|---|---|---|
+| Availability | Can be a single point of failure unless duplicated. | A surviving node can continue services after a node failure. |
+| Failure handling | Depends on internal redundancy and external recovery arrangements. | Uses health monitoring and fail-over between nodes. |
+| Cost | High initial acquisition and specialist maintenance cost. | Costs can be distributed across multiple servers. |
+| Scalability | Can scale vertically by upgrading processors, memory and storage. | Can scale horizontally by adding more nodes. |
+| Processing | Strong centralized transaction processing. | Workloads can be distributed across nodes. |
+| Memory | Large shared memory capacity can be installed. | Memory is distributed across individual nodes unless additional shared-memory infrastructure is used. |
+| Fault isolation | A major system failure may affect centralized services. | Node failures can be isolated if the cluster is correctly designed. |
+
+### A. Throughput and Processor Scaling
+
+For an idealized parallel workload, Amdahl's Law can estimate the speedup obtained by using multiple processors.
+
+\[
+S(N)=\frac{1}{(1-P)+\frac{P}{N}}
+\]
+
+Where:
+
+- \(S(N)\) = Speedup using N processors.
+- \(P\) = Fraction of the program that can execute in parallel.
+- \(N\) = Number of processors.
+
+**Example:**
+
+Assume 90% of the workload can be parallelized.
+
+| Number of Processors (N) | Theoretical Speedup |
+|---|---:|
+| 1 | 1.00× |
+| 2 | 1.82× |
+| 4 | 3.08× |
+| 8 | 4.71× |
+
+This demonstrates that increasing the number of processors improves processing speed, but the improvement is limited by the portion of the workload that must execute sequentially.
+
+Actual throughput is also affected by memory bandwidth, storage performance, network I/O and synchronization overhead.
+
+### B. Memory and Space Complexity
+
+The mainframe can provide a large centralized memory capacity. However, adding processors does not automatically increase the amount of available memory.
+
+For a cluster of N nodes, if each node has M bytes of RAM, the total installed physical RAM is approximately:
+
+\[
+M_{\text{total}}=N\times M
+\]
+
+This is distributed memory and should not be treated as one automatically shared memory space.
+
+For an application using D bytes of data, its memory requirement is generally:
+
+\[
+O(D)
+\]
+
+The cluster can distribute workloads and data among nodes, while a mainframe provides centralized memory and processing resources.
+
+### C. Final Evaluation
+
+A mainframe-class system offers strong centralized processing and transaction capabilities. However, a single machine can remain a single point of failure despite its high performance.
+
+A properly designed cluster is recommended for the metro control room because it supports fault isolation, fail-over and incremental horizontal scaling. Its availability depends on redundant storage, networking, replication, quorum and tested recovery procedures.
+
+## 2.7 Overall Conclusion
+
+Different operating-system types are required for the different environments of the Smart Metro Rail Network.
+
+A hard real-time embedded OS is appropriate for train control, embedded systems are suitable for kiosks and platform displays, mobile operating systems support staff handhelds, multiprocessor systems support CCTV analytics, and distributed systems support inter-line communication.
+
+A clustered server with fail-over is recommended for the control room because availability and recovery from node failures are essential.
+
+Therefore, a combination of specialized operating-system types provides a safer, more reliable and scalable solution than using one general-purpose desktop operating system for every metro component.

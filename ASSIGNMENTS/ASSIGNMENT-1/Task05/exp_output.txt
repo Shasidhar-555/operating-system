@@ -1,0 +1,19 @@
+TASK 05 – EXPECTED OUTPUT
+
+Input file: sample.txt
+Buffer size: 32 bytes
+
+Lines: 5
+Bytes: 69
+Read calls: 3
+
+Explanation:
+The file contains 69 bytes.
+The buffer size is 32 bytes.
+Three successful read operations retrieve
+32 bytes, 32 bytes and 5 bytes.
+
+Note:
+The final read operation returns 0 to indicate
+end-of-file. It is not included in the count
+of successful data-reading operations.
