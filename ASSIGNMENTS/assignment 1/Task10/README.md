@@ -1,2 +1,0 @@
-# Task 10 – Measurement
-Compile with `gcc -Wall -Wextra -O2 benchmark.c -o benchmark` and run `./benchmark` at least five times. Record actual timings in `MEASUREMENTS_TEMPLATE.md`; timing varies with hardware, kernel, VM and system load. Use Task 5 with `strace -c` for buffer sizes 8, 64 and 4096. strace adds overhead, so use it to count calls rather than as a clean performance benchmark. Some Linux APIs may use the vDSO, depending on architecture/kernel.
